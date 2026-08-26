@@ -119,6 +119,38 @@
     .result.error {
       color: var(--danger);
     }
+
+    .swap-wrap {
+      display: flex;
+      justify-content: center;
+      margin: -2px 0 14px;
+    }
+
+    .swap-btn {
+      width: 36px;
+      height: 36px;
+      margin: 0;
+      padding: 0;
+      border: 1px solid color-mix(in srgb, var(--hint) 35%, transparent);
+      border-radius: 50%;
+      background: color-mix(in srgb, var(--hint) 18%, transparent);
+      color: var(--text);
+      font-size: 18px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .swap-btn:hover {
+      background: color-mix(in srgb, var(--accent) 25%, transparent);
+    }
+
+    .swap-btn:active {
+      transform: translateY(1px) rotate(180deg);
+    }
   </style>
 </head>
 <body>
@@ -129,6 +161,10 @@
     <div class="field">
       <label for="num1">Число 1</label>
       <input id="num1" type="number" inputmode="decimal" placeholder="Введите первое число" />
+    </div>
+
+    <div class="swap-wrap">
+      <button id="swapBtn" type="button" class="swap-btn" title="Поменять числа местами" aria-label="Поменять числа местами">⇅</button>
     </div>
 
     <div class="field">
@@ -152,6 +188,7 @@
     const num1Input = document.getElementById("num1");
     const num2Input = document.getElementById("num2");
     const calcBtn = document.getElementById("calcBtn");
+    const swapBtn = document.getElementById("swapBtn");
     const resultEl = document.getElementById("result");
 
     function parseNumber(value) {
@@ -189,7 +226,14 @@
       showResult(`Процентная разница: ${value}% (${direction}).`);
     }
 
+    function swapValues() {
+      const temp = num1Input.value;
+      num1Input.value = num2Input.value;
+      num2Input.value = temp;
+    }
+
     calcBtn.addEventListener("click", calculate);
+    swapBtn.addEventListener("click", swapValues);
 
     [num1Input, num2Input].forEach((input) => {
       input.addEventListener("keydown", (event) => {
